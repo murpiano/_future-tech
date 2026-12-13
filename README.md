@@ -1,73 +1,79 @@
-![Future Tech](docs/screenshot.jpg)
-
 # Future Tech
 
-A multi-page tech news and resources site: a home page, news, podcasts, resources, a blog and a
-contact form. Plain HTML, SCSS and vanilla JavaScript, no framework or build tool beyond Sass.
-
-This is a markup training project, built from a video tutorial from December 2025 to February
-2026 to practice layout, responsive design and a small component system in plain JavaScript. The
-text and images are the tutorial's placeholder content.
-
-## What you can do
-
-Browse six pages from the header nav: home, news, podcasts, resources, a blog and contacts. Open
-the collapsible FAQ-style sections, switch between tabs on pages that have them, play the embedded
-videos, and use the contact form's country-code select and masked phone input.
-
-## How it works
-
-### A small component system, no framework
-
-`scripts/BaseComponent.js` is a tiny base class other components extend. It wraps a component's
-state in a `Proxy`: assigning to a state property calls the component's own `updateUI()`
-automatically, so a component like `Tabs` only has to change `this.state.something` and not call
-a render method by hand. Each component reads its root element and its parts from
-`data-js-*` attributes (`Header.js`, `Tabs.js`, `Select.js`, `ExpandableContent.js`,
-`InputMask.js`, `VideoPlayer.js`), never from classes meant for styling.
-
-### One entry point
-
-`scripts/main.js` is the only script the pages load. It constructs one instance of each
-component collection (`new TabsCollection()`, `new SelectCollection()`, and so on), and every
-collection finds its own root elements on the page, so a page with no tabs just skips that part
-silently.
-
-### Styles
-
-`styles/` holds plain SCSS compiled with the `sass` CLI, no PostCSS or bundler.
-
-## Run locally
-
-```bash
-git clone https://github.com/murpiano/future-tech.git
-cd future-tech
-npm install
-npm run sass-watch   # compiles styles/ on save
-
-# then open index.html, news.html, etc. directly, or serve the folder:
-npx serve .
-```
-
-There is no build step, no tests and no CI. The pages are static HTML, so they run from the
-file system or any static server.
-
-## Where things live
-
-```text
-scripts/    one file per component (Header, Tabs, Select, VideoPlayer, …) plus main.js
-styles/     SCSS source, compiled next to it by sass-watch
-images/, icons/, fonts/, videos/   static assets
-*.html      one file per page: index, news, podcasts, resources, blog, contacts
-```
-
-## Rough edges
-
-- No bundler or minifier: every page loads its scripts and compiled CSS directly, unbundled.
-- The contact form has no submit handler; the mask and the country select work, but there is
-  nowhere to send the data.
-- All article, podcast and resource content is the tutorial's placeholder text and stock images.
+<img src="docs/screenshot.jpg" width="100%" alt="Future Tech news-site layout in a browser">
 
 ---
 
-<sub>[Bogdan Trotsenko](https://github.com/murpiano) · [murpiano](https://github.com/murpiano) · [Telegram](https://t.me/murpiano)</sub>
+Future Tech is a multi-page technology-site layout for the browser, built while I independently learned frontend markup from video tutorials. It is kept as a self-study project showing my practice with responsive pages and small JavaScript components.
+
+[![CI](https://github.com/murpiano/_future-tech/actions/workflows/check.yml/badge.svg)](https://github.com/murpiano/_future-tech/actions/workflows/check.yml)
+
+[What you can do](#what-you-can-do)&emsp;[How it works](#how-it-works)&emsp;[Install](#install)&emsp;[Testing](#testing)&emsp;[Rough edges](#rough-edges)
+
+## What you can do
+
+- Browse the home, news, podcasts, resources, blog, and contacts pages.
+- Open collapsible sections and switch between tabbed panels.
+- Try the embedded video controls and mobile navigation.
+- Inspect the contact form's country selector and masked phone input.
+
+## How it works
+
+### Learning background
+
+I built this project independently from a video tutorial between December 2025 and February 2026 to practise markup, responsive styling, and component behaviour in plain JavaScript. The layout is a tutorial exercise, not an original design; its articles, images, and other content are placeholders.
+
+This repository is preserved as a learning example, not a running news publication or a finished commercial website.
+
+### Static pages and browser components
+
+Six HTML files provide the pages, SCSS provides the styles, and JavaScript modules provide interactions. `scripts/main.js` starts component collections for the header, tabs, expandable content, video players, and form controls.
+
+`BaseComponent.js` uses a Proxy to call a component's `updateUI()` when its state changes. Components find their elements through `data-js-*` attributes. Sass compiles `styles/main.scss` into CSS; there is no JavaScript bundler or backend.
+
+## Install
+
+### For users
+
+Run a local HTTP server using the developer instructions below and open the home page. The interface and sample content are in English. The contact form is a layout exercise and does not send messages.
+
+### For developers
+
+Use Node.js 22, npm, and Python 3 for the local server example.
+
+```bash
+git clone https://github.com/murpiano/_future-tech.git
+cd _future-tech
+npm ci
+python3 -m http.server 8000
+```
+
+Open `http://localhost:8000/`. Serve the files over HTTP so JavaScript modules load correctly; opening HTML directly from the filesystem is not the supported workflow.
+
+For style development, run this in another terminal:
+
+```bash
+npm run sass-watch
+```
+
+The watcher compiles SCSS beside the source files. The repository includes compiled `styles/main.css`; there is no separate application build or `dist/` directory.
+
+## Testing
+
+```bash
+npx --no-install sass --no-source-map styles/main.scss /tmp/future-tech.css
+```
+
+This example compiles styles to a temporary file on Linux or macOS; choose a writable temporary path on Windows. GitHub Actions performs the same Sass compilation check. There is no automated test suite or configured JavaScript linter. Browser checks cover the six pages and their local assets.
+
+## Rough edges
+
+- Articles, podcasts, resources, and imagery are tutorial placeholders.
+- The contact form has no delivery service. Do not enter real personal information.
+- Some links and calls to action are layout placeholders.
+- The contact page loads its phone-input mask from a CDN, so that enhancement needs an internet connection.
+- Scripts and styles are served directly, without a JavaScript bundler or production asset pipeline.
+
+---
+
+<a href="https://github.com/murpiano"><img src="resources/murpiano-signature.gif" alt="Authored by murpiano" height="95"></a>
