@@ -19,3 +19,54 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npx --no-install sass --no-source-map styles/main.scss "$RUNNER_TEMP/future-tech.css"
+
+  cleanup-pages-deployments:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    needs: check
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      deployments: write
+    concurrency:
+      group: future-tech-pages-cleanup
+      cancel-in-progress: true
+    steps:
+      - name: Keep only the current Pages deployment
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPOSITORY: ${{ github.repository }}
+          TARGET_SHA: ${{ github.sha }}
+        run: |
+          set -euo pipefail
+
+          current_id=
+          current_state=
+          for attempt in $(seq 1 60); do
+            current_id=$(gh api -X GET "repos/$REPOSITORY/deployments" \
+              -f environment=github-pages -f per_page=100 \
+              --jq ".[] | select(.sha == \"$TARGET_SHA\") | .id" \
+              | sort -nr | head -n 1)
+            if [ -n "$current_id" ]; then
+              current_state=$(gh api -X GET \
+                "repos/$REPOSITORY/deployments/$current_id/statuses" \
+                --jq '.[0].state')
+              if [ "$current_state" = success ]; then
+                break
+              fi
+            fi
+            sleep 5
+          done
+
+          if [ "$current_state" != success ]; then
+            echo "Pages deployment for $TARGET_SHA did not succeed" >&2
+            exit 1
+          fi
+
+          old_ids=$(gh api -X GET "repos/$REPOSITORY/deployments" \
+            -f environment=github-pages -f per_page=100 \
+            --jq ".[] | select(.id < $current_id) | .id")
+          for id in $old_ids; do
+            gh api -X POST "repos/$REPOSITORY/deployments/$id/statuses" \
+              -f state=inactive > /dev/null
+            gh api -X DELETE "repos/$REPOSITORY/deployments/$id"
+          done
