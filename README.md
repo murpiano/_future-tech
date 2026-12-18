@@ -8,6 +8,8 @@ Future Tech is a multi-page technology-site layout for the browser, built while 
 
 [![CI](https://github.com/murpiano/_future-tech/actions/workflows/check.yml/badge.svg)](https://github.com/murpiano/_future-tech/actions/workflows/check.yml)
 
+[Demo](https://murpiano.github.io/_future-tech/)
+
 [What you can do](#what-you-can-do)&emsp;[How it works](#how-it-works)&emsp;[Install](#install)&emsp;[Testing](#testing)&emsp;[Rough edges](#rough-edges)
 
 ## What you can do
@@ -35,7 +37,7 @@ Six HTML files provide the pages, SCSS provides the styles, and JavaScript modul
 
 ### For users
 
-Run a local HTTP server using the developer instructions below and open the home page. The interface and sample content are in English. The contact form is a layout exercise and does not send messages.
+Open the [Demo](https://murpiano.github.io/_future-tech/) and browse the sample pages. The interface and sample content are in English. The contact form is a layout exercise and does not send messages.
 
 ### For developers
 
