@@ -1,47 +1,51 @@
 # Future Tech
 
-<img src="docs/screenshot.jpg" width="100%" alt="Future Tech news-site layout in a browser">
+Русский&emsp;[English](README.en.md)
+
+<img src="docs/screenshot.jpg" width="100%" alt="Вёрстка сайта о технологиях Future Tech в браузере">
 
 ---
 
-Future Tech is a multi-page technology-site layout for the browser, built while I independently learned frontend markup from video tutorials. It is kept as a self-study project showing my practice with responsive pages and small JavaScript components.
+Future Tech – многостраничная вёрстка сайта о технологиях для браузера, выполненная при самостоятельном изучении фронтенда по видеоурокам. Проект показывает практику адаптивных страниц и небольших компонентов JavaScript.
 
 [![CI](https://github.com/murpiano/_future-tech/actions/workflows/check.yml/badge.svg)](https://github.com/murpiano/_future-tech/actions/workflows/check.yml)
 
-[Demo](https://murpiano.github.io/_future-tech/)
+[Демонстрация](https://murpiano.github.io/_future-tech/)
 
-[What you can do](#what-you-can-do)&emsp;[How it works](#how-it-works)&emsp;[Install](#install)&emsp;[Testing](#testing)&emsp;[Rough edges](#rough-edges)
+[Возможности](#возможности)&emsp;[Как это работает](#как-это-работает)&emsp;[Установка](#установка)&emsp;[Проверка](#проверка)&emsp;[Ограничения](#ограничения)
 
-## What you can do
+## Возможности
 
-- Browse the home, news, podcasts, resources, blog, and contacts pages.
-- Open collapsible sections and switch between tabbed panels.
-- Try the embedded video controls and mobile navigation.
-- Inspect the contact form's country selector and masked phone input.
+- Главная страница, новости, подкасты, ресурсы, блог и контакты.
+- Раскрывающиеся секции и переключение вкладок.
+- Управление встроенным видео и мобильное меню.
+- Форма контактов с выбором страны и маской телефона.
 
-## How it works
+## Как это работает
 
-### Learning background
+### Учебный контекст
 
-I built this project independently from a video tutorial between December 2025 and February 2026 to practise markup, responsive styling, and component behaviour in plain JavaScript. The layout is a tutorial exercise, not an original design; its articles, images, and other content are placeholders.
+Выполнен самостоятельно по видеоуроку с декабря 2025 по февраль 2026 года для практики разметки, адаптивных стилей и поведения компонентов на JavaScript. Макет взят из учебного материала; статьи, изображения и другие материалы служат примерами.
 
-This repository is preserved as a learning example, not a running news publication or a finished commercial website.
+Репозиторий сохранён как учебная работа, а не действующее издание или законченный коммерческий сайт.
 
-### Static pages and browser components
+### Статические страницы и компоненты браузера
 
-Six HTML files provide the pages, SCSS provides the styles, and JavaScript modules provide interactions. `scripts/main.js` starts component collections for the header, tabs, expandable content, video players, and form controls.
+Шесть HTML-файлов содержат страницы, SCSS – стили, модули JavaScript – интерактивное поведение. `scripts/main.js` запускает группы компонентов шапки, вкладок, раскрывающегося содержимого, видеоплееров и полей форм.
 
-`BaseComponent.js` uses a Proxy to call a component's `updateUI()` when its state changes. Components find their elements through `data-js-*` attributes. Sass compiles `styles/main.scss` into CSS; there is no JavaScript bundler or backend.
+`BaseComponent.js` использует Proxy для вызова `updateUI()` при изменении состояния компонента. Элементы находятся по атрибутам `data-js-*`. Sass компилирует `styles/main.scss` в CSS; сборщика JavaScript и серверной части нет.
 
-## Install
+## Установка
 
-### For users
+### Для пользователей
 
-Open the [Demo](https://murpiano.github.io/_future-tech/) and browse the sample pages. The interface and sample content are in English. The contact form is a layout exercise and does not send messages.
+[Демонстрация](https://murpiano.github.io/_future-tech/)
 
-### For developers
+Откройте демонстрацию и просмотрите страницы. Интерфейс и примерные материалы на английском языке. Форма контактов служит упражнением по вёрстке и не отправляет сообщения.
 
-Use Node.js 22, npm, and Python 3 for the local server example.
+### Для разработчиков
+
+Используйте Node.js 22, npm и Python 3 для локального сервера из примера.
 
 ```bash
 git clone https://github.com/murpiano/_future-tech.git
@@ -50,31 +54,31 @@ npm ci
 python3 -m http.server 8000
 ```
 
-Open `http://localhost:8000/`. Serve the files over HTTP so JavaScript modules load correctly; opening HTML directly from the filesystem is not the supported workflow.
+Откройте `http://localhost:8000/`. Используйте HTTP-сервер для корректной загрузки модулей JavaScript; открытие HTML непосредственно с диска не поддерживается.
 
-For style development, run this in another terminal:
+Для работы со стилями запустите в другом терминале:
 
 ```bash
 npm run sass-watch
 ```
 
-The watcher compiles SCSS beside the source files. The repository includes compiled `styles/main.css`; there is no separate application build or `dist/` directory.
+Команда отслеживает изменения и компилирует SCSS рядом с исходниками. Репозиторий содержит готовый `styles/main.css`; отдельной сборки приложения и каталога `dist/` нет.
 
-## Testing
+## Проверка
 
 ```bash
 npx --no-install sass --no-source-map styles/main.scss /tmp/future-tech.css
 ```
 
-This example compiles styles to a temporary file on Linux or macOS; choose a writable temporary path on Windows. GitHub Actions performs the same Sass compilation check. There is no automated test suite or configured JavaScript linter. Browser checks cover the six pages and their local assets.
+Пример компилирует стили во временный файл Linux или macOS; в Windows выберите доступный для записи временный путь. GitHub Actions выполняет такую же проверку Sass. Автоматизированных тестов и настроенного линтера JavaScript нет. В браузере проверялись шесть страниц и их локальные ресурсы.
 
-## Rough edges
+## Ограничения
 
-- Articles, podcasts, resources, and imagery are tutorial placeholders.
-- The contact form has no delivery service. Do not enter real personal information.
-- Some links and calls to action are layout placeholders.
-- The contact page loads its phone-input mask from a CDN, so that enhancement needs an internet connection.
-- Scripts and styles are served directly, without a JavaScript bundler or production asset pipeline.
+- Статьи, подкасты, ресурсы и изображения – учебные примеры.
+- Форма контактов не отправляет сообщения. Не вводите настоящие персональные данные.
+- Некоторые ссылки и кнопки остаются заглушками вёрстки.
+- Маска телефона на странице контактов загружается с CDN и требует интернета.
+- Скрипты и стили выдаются напрямую, без сборщика JavaScript и отдельной подготовки ресурсов к публикации.
 
 ---
 
